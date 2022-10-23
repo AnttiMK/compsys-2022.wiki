@@ -75,12 +75,12 @@ Vaikka suunnitelmamme onkin tarkentunut, voidaan siihen lisätä vielä detaljej
          - Tulosta hinta tiedoston loppuun
          - Sulje tiedosto
          - Lisää hinta muuttujaan yhteensä
-         * Tulosta: "Yhteensä: "
-         * Tulosta: "Annettu raha:"
+     * Tulosta: "Yhteensä: "
+     * Tulosta: "Annettu raha:"
          - Odota kunnes raha syötetään
          - Laske takaisin annettava raha
          - Tulosta "Takaisin:"
-         * Palaa käyttöliittymään
+     * Palaa käyttöliittymään
 
 Tarkentamista voidaan jatkaa kunnes saadaan aikaiseksi niin tarkka suunnitelma, että siinä on jo omin sanoin kerrottuna algoritmi osa-alueen toteuttamiseksi pseudo-koodilla!
 
