@@ -85,3 +85,5 @@ Vaikka suunnitelmamme onkin tarkentunut, voidaan siihen lisätä vielä detaljej
 Tarkentamista voidaan jatkaa kunnes saadaan aikaiseksi niin tarkka suunnitelma, että siinä on jo omin sanoin kerrottuna algoritmi osa-alueen toteuttamiseksi pseudo-koodilla!
 
 Kun koko ohjelma on näin abstraktiona kasassa, iso osa ohjelmistoprojektia on jo valmiina ja voidaan lähteä toteuttamaan ohjelmaa valitulla ohjelmointikielellä.
+
+![jtkj-course_project_example_plan](https://user-images.githubusercontent.com/73113013/197399247-7743b502-e04a-4347-93aa-3c11e8baa5e1.png)
