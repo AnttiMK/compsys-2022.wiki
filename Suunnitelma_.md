@@ -15,3 +15,11 @@
    - Lämpötilan vaikutus esim hoiva
    - löytyy koodi läpötilasensorin lukemiseen
  
+* Yleisiä tarvittavia toimintoja
+   - Virherajat liikkeissä
+   - Backendin kanssa viestintä 
+   - Sensoridatan keräys 5-10 kertaa sekunttia
+   - Taulukon luonti ja sen koon määrittäminen
+   
+
+
