@@ -9,5 +9,9 @@
 
 * Äänet
     - BuzzerBoard
-    - Soittaa musiikkia ja antaa ääni merkkejä  
+    - Soittaa musiikkia ja antaa äänimerkkejä  
 
+* Lämpötila 
+   - Lämpötilan vaikutus esim hoiva
+   - löytyy koodi läpötilasensorin lukemiseen
+ 
