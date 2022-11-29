@@ -1,7 +1,6 @@
 # Preview 
 
 Our project was to create own virtual pet, in other words Tamagotchi by using TIDC-CC2650STK SensorTag. Tamagotchi located inside course backend server and our job was to communicate with that wireless and create all needed functionalities by using SensorTag. 
-
 &nbsp;
 
 <img src="https://www.ti.com/diagrams/tidc-cc2650stk-sensortag_1_main.gif" width="350" />
@@ -74,7 +73,7 @@ User can upgrade each values by individually or all in once doing certain intera
 
  
 # Functionalities
-### Full list of implemented functions
+### Full list of implemented functions:
 
 * Plays music and give audios signals by using SensorTag Buzzer
 
@@ -118,5 +117,78 @@ User can upgrade each values by individually or all in once doing certain intera
 * Recognises movements and made actions based that
 
 # Motion measurement and functions
+
+Many of the Tamagotchi actions is based user movements. To recognize those movements we use raw data, which is received form SensorTag MPU9250 sensor.
+
+#### MPU9250 sensor calculates six key values: 
+     Acceleration in X-axis
+     Acceleration in Y-axis
+     Acceleration in Z-axis
+     Gyroscope in X-axis
+     Gyroscope in Y-axis
+     Gyroscope in Z-axis
+
+&nbsp;
+
+<img src="https://miro.medium.com/max/1322/1*t83diIzYpPD7ObIGdSwnrQ.png" width="350" />
+
+&nbsp;
+
+To create movement recognizer we tested several solutions and collect a lot of raw data with certain movements and situations. 
+
+First we collected data analyze it by using plots 
+
+<img width="350" alt="Screenshot 2022-11-29 at 21 59 39" src="https://user-images.githubusercontent.com/73113013/204635838-f4e8a25d-019c-4c58-a2e9-fb785370d261.png">
+
+From that data, we was able to define error limits and test several data process techniques. We tested to calculate Standard deviation and Variance for six values, which we received form movement sensor and used different size of data windows. 
+
+From those calculations, we created couple different type of functions to recognize moves and ended up final solution, which worked best.
+
+
+#### In final recognizer we use only Acceleration X Y Z values and specific functions around it: 
+   * Floating average for each X Y Z value
+   * Limit values to recognize users faulty movements
+   * Variance calculus to process raw data
+   * Main recognizer, which receives processed data and create Tasks from recognized movements
+
+
+#### Recognized movements and actions
+   * Stairs --> Exercise 
+   * Something --> Pet
+   * Something --> play music
+
+# State machine
+
+Draft and final version
+
+
+<img width="338" alt="Screenshot 2022-11-29 at 22 29 15" src="https://user-images.githubusercontent.com/73113013/204641424-4a519dae-145e-4d08-87ae-260015b5cf1a.png">
+
+# Summary
+
+Project was fun and we was able to create all wanted functionalities. We planned precisely work steps and schedule before we started coding a project, which helped a lot.
+
+During the project, we faced some small problems but we was able to solve those quickly. We would also have liked to create more accurate movement recognizer, but course schedule, didn't offer enough time for that.
+
+### Schedule and division of labor
+
+#### Schedule
+  * Week 1: Data collection, creating needed Algorithms and planning State machine
+  * Week 2: Main functionalities
+  * Week 3: Main and additional functionalities
+  * Week 4: Combining functionalities, fixing bugs and fine tuning
+
+#### Division of labor
+
+Division of labor was quite clear from the beginning, Antti has strong knowledge and experience about programming, so he was our main wizard. Antti was responsible of main code and combining smaller functions together. Matias and Joonas helped Antti and created functionalities  for example Movement and Brightness detection, Menu structure etc.
+
+Coding was mainly handled face-to-face work sessions, where we was able to share ideas, find needed information and test code. 
+
+#### Roles:
+   * Antti: Main Wizard i.e. Main coding + Connecting pieces together
+   * Matias: Coding + Searching needed information
+   * Joonas: Coding + Documentation
+
+
 
 
