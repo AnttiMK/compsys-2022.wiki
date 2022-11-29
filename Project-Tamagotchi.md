@@ -140,6 +140,7 @@ First we collected data analyze it by using plots
 
 <img width="350" alt="Screenshot 2022-11-29 at 21 59 39" src="https://user-images.githubusercontent.com/73113013/204635838-f4e8a25d-019c-4c58-a2e9-fb785370d261.png">
 
+
 From that data, we was able to define error limits and test several data process techniques. We tested to calculate Standard deviation and Variance for six values, which we received form movement sensor and used different size of data windows. 
 
 From those calculations, we created couple different type of functions to recognize moves and ended up final solution, which worked best.
