@@ -17,7 +17,7 @@ Our course project was to create a virtual pet, in other words a Tamagotchi by u
 
 * With UART with a Node.js gateway. 
 
-We implemented both, but wireless couldn't handle as many functions as we created.. So we used only UART in our final version.
+We implemented both, but wireless didn't work for some reason, so we used only UART in our final version.
 
 
 
@@ -94,14 +94,14 @@ The user can increase each value by doing certain interactive tasks, which are l
 * Menu controlled with auxButton and powerButton
 
      * In the default state the options are 
+        * pwrButton short press --> Flash LED
         * pwrButton long press  --> Shutdown
         * auxButton short press --> Feed Tamagotchi
         * auxButton long press  --> Change to alternative menu state
 
 
      * In the alternative menu state options are 
-        * pwrButton short press --> Play Take On Me
-        * pwrButton long press  --> Shutdown
+        * pwrButton short press --> Play Nokia
         * auxButton short press --> Play Mario
         * auxButton long press  --> Change to default menu state
 
