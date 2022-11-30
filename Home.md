@@ -56,7 +56,7 @@ And three other SensorTag functionalities:
 
 These values are decreased by 1 unit every 10 seconds. The users job is to keep the values above 0, otherwise the Tamagotchi will run away. 
 
-The user can increase each value by doing certain interactive tasks, which are listed in its own section.  
+The user can increase each value by doing certain interactive tasks, which are listed in their own section.  
 
 ### SensorTag and Tamagotchi UI:
 
@@ -91,18 +91,19 @@ The user can increase each value by doing certain interactive tasks, which are l
     * Increases key values based on recognized moves and actions
     * Text based information about recognized user actions and other interactive information, such as battery level
 
-* Menu controlled with auxButton and pwrButton
+* Menu controlled with auxButton and powerButton
 
      * In the default state the options are 
-        * pwrButton short press --> Start collecting data from movement sensor        
-        * pwrButton long press --> shutdown
-        * auxButton short press --> feed Tamagotchi
-        * auxButton long press --> Change to alternative menu state
+        * pwrButton long press  --> Shutdown
+        * auxButton short press --> Feed Tamagotchi
+        * auxButton long press  --> Change to alternative menu state
 
 
      * In the alternative menu state options are 
-        * pwrButton press --> ?
-        * auxButton press --> ?
+        * pwrButton short press --> Play Take On Me
+        * pwrButton long press  --> Shutdown
+        * auxButton short press --> Play Mario
+        * auxButton long press  --> Change to default menu state
 
 
 * State machine(s) which controls all functions
@@ -144,12 +145,17 @@ To recognize different moves we tested several solutions and collected a lot of 
 
 From that data, we were able to define error limits and test several data processing techniques. We calculated standard deviation and variance for the six values and used different size of data windows. We also tried calculating the average, but because the sensor measures acceleration, the average is always zero. Then we moved to calculating moving average constantly and start collecting data when the value changes enough. 
 
-With these calculations, we created a few different type of functions to recognize moves and ended up with the first solution as it worked the best. The other solutions could have worked better but we ran out of time. 
+With these calculations, we created a few different type of functions to recognize moves and settled on a combination of the first and last solution, which worked the best. The other solutions could have been more accurate but we ran out of time. 
 
 #### In the final version of the movement recognition uses the acceleration X, Y and Z values 
 
   * Pros and cons of different movement recognition algorithms
-    * Standard deviation and variance:
+    
+    * Standard deviation
+       * \+ Simple to implement
+       * \- Not as good as variance
+
+    * Variance:
        * \+ Quite simple to implement and works well enough for simple, one axle moves
        * \- Measurement has to be started manually
        * \- Easy to cheat especially with more complex moves
@@ -159,11 +165,10 @@ With these calculations, we created a few different type of functions to recogni
 
     * Moving average with variance
        *  \+ Data collecting starts automatically
-       *  \+ Still simple enough
        *  \- Still can be cheated because we use the variance to detect the direction of the move
 
 
-    * How it works in  a nutshell:
+    * How it works in a nutshell:
        * First check if the values change
        * If the change is big enough, calculate moving average for each X Y Z value to eliminate some of the random spikes in the data
        * Then calculate the variance in acceleration for each axle
@@ -172,34 +177,33 @@ With these calculations, we created a few different type of functions to recogni
 
 
 #### Recognizable movements and the corresponding functions
-   * Stairs and lift up --> Exercise 
+   * Stairs, jumping forward on table and lift up --> Exercise 
    * Slide on table --> Pet
-   * Something --> Play music
 
 # State machine
 
-Draft from plan:
+Draft and final:
 
 
 <img width="338" alt="Screenshot 2022-11-29 at 22 29 15" src="https://user-images.githubusercontent.com/73113013/204641424-4a519dae-145e-4d08-87ae-260015b5cf1a.png">
 
 # Summary
 
-The project was fun and we were able to create basically all the functionalities we wanted to. We planned precise working steps and schedule before we started coding the project, which helped a lot. 
+The project was fun and we were able to create basically all the functionalities we wanted to. We planned precise working steps and schedule before we started coding the project, which helped a lot. Still the last week was most labour intensive.
 
-During the project, we faced some smallish problems but were able to solve them relatively quickly. We would have liked to make a more accurate motion detector, but we didn't have enough time for that. Also from what we found on the internet it seemed very complicated.
+During the project, we faced some smallish problems but were able to solve them relatively quickly. We would have liked to make a more accurate motion detector, but we didn't have enough time for that.
 
-### Schedule and division of labor
+### Schedule and division of labour
 
 #### Schedule
   * Week 1: Data collection, creating needed algorithms and planning the state machine
   * Week 2: Main functionalities
   * Week 3: Main and additional functionalities
-  * Week 4: Combining functionalities, fixing bugs and fine tuning
+  * Week 4: Combining functionalities, fixing bugs, cleaning the code and fine tuning
 
-#### Division of labor
+#### Division of labour
 
-Division of labor was quite clear from the beginning, as Antti has strong knowledge and experience in programming, so he was our main wizard. Antti was responsible of most of the coding and combining smaller functions together. Matias and Joonas helped Antti and created smaller functionalities for example movement detection algorithms and brightness detection, menu structure etc.
+Division of labour was quite clear from the beginning, as Antti has strong knowledge and experience in programming, so he was our main wizard. Antti was responsible of most of the coding and combining smaller functions together. Matias and Joonas helped Antti and created smaller functionalities for example movement detection algorithms and brightness detection, menu structure etc.
 
 Coding was mainly handled in face-to-face work sessions, where we were able to share our ideas, find necessary information, test and debug the code. Some parts were done individually as well.
 
