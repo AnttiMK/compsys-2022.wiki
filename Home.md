@@ -1,6 +1,6 @@
 # Preview 
 
-Our project was to create a virtual pet, in other words a Tamagotchi by using TIDC-CC2650STK SensorTag. Tamagotchi was hosted on a backend web server and our job was to communicate with it, with either a wireless or UART connection and keep it alive by using the SensorTag's different sensors and buttons.
+Our course project was to create a virtual pet, in other words a Tamagotchi by using the TIDC-CC2650STK SensorTag. The Tamagotchi is hosted on a backend web server and our job was to communicate with it, with either a wireless or UART connection and keep the Tamagotchi alive by using the SensorTag's different sensors and buttons.
 
 &nbsp;
 
@@ -13,17 +13,17 @@ Our project was to create a virtual pet, in other words a Tamagotchi by using TI
 
 ### Communication with the web server had two options:
 
-* By Wireless 6loWPAN using a ready-made library provided by course staff.
+* With Wireless 6loWPAN using a ready-made library provided by course staff.
 
-* By UART with a Node.js gateway. 
+* With UART with a Node.js gateway. 
 
-We implemented both, but Wireless couldn't handle as many functions as we created.. So we used only UART in our final version.
+We implemented both, but wireless couldn't handle as many functions as we created.. So we used only UART in our final version.
 
 
 
 ### SensorTag functionalities:
 
-Tamagotchi's functions are based mainly on data which is collected by SensorTag's sensors. In project we use four sensors:
+Tamagotchi's functions are based mainly on data which is collected with the SensorTag's sensors. In the project we can use four sensors:
 
 * TMP007: Temperature 
 
@@ -33,11 +33,9 @@ Tamagotchi's functions are based mainly on data which is collected by SensorTag'
 
 * MPU9250: Acceleration sensor and a gyroscope
 
-And four other SensorTag functionalities: 
+And three other SensorTag functionalities: 
 
 * Buzzer 
-
-* Battery 
 
 * Buttons
 
@@ -56,9 +54,9 @@ And four other SensorTag functionalities:
 * Exercise 
 * Pet
 
-Those values are decreased by 1 unit every 10 seconds. The users job is to keep those values above 0, otherwise the Tamagotchi will run away. 
+These values are decreased by 1 unit every 10 seconds. The users job is to keep the values above 0, otherwise the Tamagotchi will run away. 
 
-User can rise each value by doing certain interactive tasks, which are listed in its own section.  
+The user can increase each value by doing certain interactive tasks, which are listed in its own section.  
 
 ### SensorTag and Tamagotchi UI:
 
@@ -71,7 +69,7 @@ User can rise each value by doing certain interactive tasks, which are listed in
 
 #### SensorTag also instructs and encourages user with the Buzzer and two LEDs.
 
-* LED blinks and warning sound plays, if one of the key values drop to level 2
+* LED blinks and a warning sound plays, if one of the key values drop to level 2
 * Buzzer beeps for accepted actions
 
  
@@ -86,6 +84,7 @@ User can rise each value by doing certain interactive tasks, which are listed in
 
      * A warning message when a value drops to level 2
 
+
 * Sends the following data to Tamagotchi backend server
 
     * Raw SensorTag data from TMP007, OPT3001, BMP280 and MPU9250 sensors
@@ -94,20 +93,23 @@ User can rise each value by doing certain interactive tasks, which are listed in
 
 * Menu controlled with auxButton and pwrButton
 
-     * Initial state options are 
+     * In the default state the options are 
+        * pwrButton short press --> Start collecting data from movement sensor        
         * pwrButton long press --> shutdown
         * auxButton short press --> feed Tamagotchi
-        * auxButton long press --> Menu state
+        * auxButton long press --> Change to alternative menu state
 
-     * Menu state options are 
-        * pwrButton press --> mitä tekee
-        * auxButton press --> mitä tekee
 
-* State machine which controls all functions
+     * In the alternative menu state options are 
+        * pwrButton press --> ?
+        * auxButton press --> ?
+
+
+* State machine(s) which controls all functions
 
 * Measures temperature with SensorTag TMP007 sensor
 
-* Measures brightness with SensorTag OPT3001 sensor. If ambient light is low enough, the Tamagotchi goes to sleep
+* Measures brightness with SensorTag OPT3001 sensor. If ambient light is too low, the Tamagotchi goes to sleep
 
 * Measures air pressure with SensorTag BMP280 sensor
 
@@ -115,11 +117,11 @@ User can rise each value by doing certain interactive tasks, which are listed in
 
 * Measures movement from Sensor Tag MPU9250 sensor
 
-* Recognises movements and acts based on that
+* Recognises movements and executes functions based on the recognized movements
 
 # Motion detection and functions
 
-Many of the Tamagotchi actions are based on user movements. To recognize those movements we use data form the SensorTag MPU9250 sensor.
+Many of the Tamagotchi actions are based on user movements. To recognize these movements we use data form the SensorTag MPU9250 sensor.
 
 #### MPU9250 sensor measures these six values: 
      Acceleration in X-axis
@@ -144,19 +146,22 @@ First we collected data and analysed it with plots
 
 From that data, we were able to define error limits and test several data processing techniques. We calculated standard deviation and variance for the six values, which we received form movement sensor and used different size of data windows. We also tried calculating the average, but because the sensor measures acceleration, the average is always zero.
 
-From those calculations, we created couple different type of functions to recognize moves and ended up with a final solution, which worked best.
+With these calculations, we created a few different type of functions to recognize moves and ended up with the first solution, as it worked the best.
 
-
-#### In the final version of the motion detector we only use the Acceleration X, Y and Z values 
-   * Floating average for each X Y Z value
-   * Limit values to recognize users faulty movements
-   * Variance calculation to process the raw data
-   * Main motion detector, which takes the processed data and then does different actions based on what move was recognized.
+#### In the final version of the movement recognition uses the acceleration X, Y and Z values 
+  
+  * How it works in  a nutshell:
+      * Calculate floating average for each X Y Z value to eliminate some of the random spikes in the data
+      * Variance calculation to process the raw data into something easier to use
+      * Main movement recognition, which recognizes the direction of movement based on the variance in the values of the different axis
+      * Different variance values correspond to different moves, for example if the Z value changes a lot, that means it moved in that axis
+      * Can be cheated quite easily, for example one move is stairs, in which the movement happens on the Y and Z axis. So as long as the movement 
+        happens on those axis, it will recognize that as stairs.
 
 
 #### Recognized movements and the corresponding actions
-   * Stairs --> Exercise 
-   * Something --> Pet
+   * Stairs and lift up --> Exercise 
+   * Slide on table --> Pet
    * Something --> Play music
 
 # State machine
@@ -168,9 +173,9 @@ Draft and final version
 
 # Summary
 
-The project was fun and we were able to create all the functionalities we wanted to. We planned precise working steps and schedule before we started coding the project, which helped a lot.
+The project was fun and we were able to create basically all the functionalities we wanted to. We planned precise working steps and schedule before we started coding the project, which helped a lot. 
 
-During the project, we faced some small problems but were able to solve them relatively quickly. We would have liked to make a more accurate motion detector, but we didn't have enough time for that.
+During the project, we faced some smallish problems but were able to solve them relatively quickly. We would have liked to make a more accurate motion detector, but we didn't have enough time for that. Also from what we found on the internet it seemed very complicated.
 
 ### Schedule and division of labor
 
@@ -182,9 +187,9 @@ During the project, we faced some small problems but were able to solve them rel
 
 #### Division of labor
 
-Division of labor was quite clear from the beginning, Antti has strong knowledge and experience in programming, so he was our main wizard. Antti was responsible of main code and combining smaller functions together. Matias and Joonas helped Antti and created smaller functionalities for example Movement and Brightness detection, Menu structure etc.
+Division of labor was quite clear from the beginning, as Antti has strong knowledge and experience in programming, so he was our main wizard. Antti was responsible of most of the coding and combining smaller functions together. Matias and Joonas helped Antti and created smaller functionalities for example movement detection algorithms and brightness detection, menu structure etc.
 
-Coding was mainly handled in face-to-face work sessions, where we were able to share ideas, find necessary information, test and debug the code. 
+Coding was mainly handled in face-to-face work sessions, where we were able to share our ideas, find necessary information, test and debug the code. Some parts were done individually as well.
 
 #### Roles:
    * Antti: Main Wizard i.e. Main coding + Connecting pieces together
