@@ -63,8 +63,8 @@ The user can increase each value by doing certain interactive tasks, which are l
 
 #### The Tamagotchi UI shows user the key values and two text boxes. User can also view data from SensorTag's sensors as a graph.
 
-* Box 1: Shows battery level
-* Box 2: Gives user instructions, encourages the user and verifies identified actions
+* Box 1: Tells when a move has been recognized and when Tamagotchi is sleeping
+* Box 2: Shows battery level and air pressure
 
 
 #### SensorTag also instructs and encourages user with the Buzzer and two LEDs.
