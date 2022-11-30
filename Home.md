@@ -61,7 +61,7 @@ The user can increase each value by doing certain interactive tasks, which are l
 ### SensorTag and Tamagotchi UI:
 
 
-#### The Tamagotchi UI shows user the key values and two text boxes. User can also plot data from SensorTag's sensors.
+#### The Tamagotchi UI shows user the key values and two text boxes. User can also view data from SensorTag's sensors as a graph.
 
 * Box 1: Shows battery level
 * Box 2: Gives user instructions, encourages the user and verifies identified actions
@@ -137,36 +137,48 @@ Many of the Tamagotchi actions are based on user movements. To recognize these m
 
 &nbsp;
 
-To recognize different moves we tested several solutions and collected a lot of data with different movements and situations. 
-
-First we collected data and analysed it with plots 
+To recognize different moves we tested several solutions and collected a lot of data with different movements and situations and analysed it with excel graphs.
 
 <img width="350" alt="Screenshot 2022-11-29 at 21 59 39" src="https://user-images.githubusercontent.com/73113013/204635838-f4e8a25d-019c-4c58-a2e9-fb785370d261.png">
 
 
-From that data, we were able to define error limits and test several data processing techniques. We calculated standard deviation and variance for the six values, which we received form movement sensor and used different size of data windows. We also tried calculating the average, but because the sensor measures acceleration, the average is always zero. Then we moved to calculating moving average and collecting data when the value changes enough.
+From that data, we were able to define error limits and test several data processing techniques. We calculated standard deviation and variance for the six values and used different size of data windows. We also tried calculating the average, but because the sensor measures acceleration, the average is always zero. Then we moved to calculating moving average constantly and start collecting data when the value changes enough. 
 
-With these calculations, we created a few different type of functions to recognize moves and ended up with  ...  .
+With these calculations, we created a few different type of functions to recognize moves and ended up with the first solution as it worked the best. The other solutions could have worked better but we ran out of time. 
 
 #### In the final version of the movement recognition uses the acceleration X, Y and Z values 
-  
-  * How it works in  a nutshell:
-      * Calculate moving average for each X Y Z value to eliminate some of the random spikes in the data
-      * Variance calculation to process the raw data into something easier to use
-      * Main movement recognition, which recognizes the direction of movement based on the variance in the values of the different axis
-      * Different variance values correspond to different moves, for example if the Z value changes a lot, that means it moved in that axis
-      * Can be cheated quite easily, for example one move is stairs, in which the movement happens on the Y and Z axis. So as long as the movement 
-        happens on those axis, it will recognize that as stairs.
+
+  * Pros and cons of different movement recognition algorithms
+    * Standard deviation and variance:
+       * \+ Quite simple to implement and works well enough for simple, one axle moves
+       * \- Measurement has to be started manually
+       * \- Easy to cheat especially with more complex moves
+
+    * Average
+       * \- Does not work at all, because the average of acceleration when starting from a standstill and ending in a standstill is always zero.
+
+    * Moving average with variance
+       *  \+ Data collecting starts automatically
+       *  \+ Still simple enough
+       *  \- Still can be cheated because we use the variance to detect the direction of the move
 
 
-#### Recognized movements and the corresponding actions
+    * How it works in  a nutshell:
+       * First check if the values change
+       * If the change is big enough, calculate moving average for each X Y Z value to eliminate some of the random spikes in the data
+       * Then calculate the variance in acceleration for each axle
+       * Determine the direction of movement based on the variance in the values of the different axis
+       * Different variance values correspond to different moves, for example if the Z value changes a lot, that means it moved up or down
+
+
+#### Recognizable movements and the corresponding functions
    * Stairs and lift up --> Exercise 
    * Slide on table --> Pet
    * Something --> Play music
 
 # State machine
 
-Draft and final version
+Draft from plan:
 
 
 <img width="338" alt="Screenshot 2022-11-29 at 22 29 15" src="https://user-images.githubusercontent.com/73113013/204641424-4a519dae-145e-4d08-87ae-260015b5cf1a.png">
