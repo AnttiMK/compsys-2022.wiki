@@ -144,14 +144,14 @@ First we collected data and analysed it with plots
 <img width="350" alt="Screenshot 2022-11-29 at 21 59 39" src="https://user-images.githubusercontent.com/73113013/204635838-f4e8a25d-019c-4c58-a2e9-fb785370d261.png">
 
 
-From that data, we were able to define error limits and test several data processing techniques. We calculated standard deviation and variance for the six values, which we received form movement sensor and used different size of data windows. We also tried calculating the average, but because the sensor measures acceleration, the average is always zero.
+From that data, we were able to define error limits and test several data processing techniques. We calculated standard deviation and variance for the six values, which we received form movement sensor and used different size of data windows. We also tried calculating the average, but because the sensor measures acceleration, the average is always zero. Then we moved to calculating moving average and collecting data when the value changes enough.
 
-With these calculations, we created a few different type of functions to recognize moves and ended up with the first solution, as it worked the best.
+With these calculations, we created a few different type of functions to recognize moves and ended up with  ...  .
 
 #### In the final version of the movement recognition uses the acceleration X, Y and Z values 
   
   * How it works in  a nutshell:
-      * Calculate floating average for each X Y Z value to eliminate some of the random spikes in the data
+      * Calculate moving average for each X Y Z value to eliminate some of the random spikes in the data
       * Variance calculation to process the raw data into something easier to use
       * Main movement recognition, which recognizes the direction of movement based on the variance in the values of the different axis
       * Different variance values correspond to different moves, for example if the Z value changes a lot, that means it moved in that axis
