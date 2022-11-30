@@ -123,7 +123,7 @@ The user can increase each value by doing certain interactive tasks, which are l
 
 Many of the Tamagotchi actions are based on user movements. To recognize these movements we use data form the SensorTag MPU9250 sensor.
 
-#### MPU9250 sensor measures these six values: 
+### MPU9250 sensor measures these six values: 
      Acceleration in X-axis
      Acceleration in Y-axis
      Acceleration in Z-axis
